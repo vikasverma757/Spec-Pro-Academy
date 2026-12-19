@@ -154,6 +154,7 @@
           '<div class="card card-hover" style="cursor:pointer" data-route="pitch-gen"><span class="badge badge-blue mb-1">Interactive Tool</span><h3 style="margin:0.25rem 0;">Sales Pitch Generator</h3><p class="muted small" style="margin:0;">Build a tailored customer pitch in seconds.</p></div>' +
           '<div class="card card-hover" style="cursor:pointer" data-route="module-quickref"><span class="badge badge-blue mb-1">One-Screen Sheet</span><h3 style="margin:0.25rem 0;">Quick Reference Guide</h3><p class="muted small" style="margin:0;">Specs, 20-sec pitch &amp; print-ready sheet.</p></div>' +
           '<div class="card card-hover" style="cursor:pointer" data-route="daily-test"><span class="badge badge-blue mb-1">5 Questions</span><h3 style="margin:0.25rem 0;">Daily Knowledge Test</h3><p class="muted small" style="margin:0;">Quick daily refresher for store staff.</p></div>' +
+          '<div class="card card-hover js-open-ask-ai" style="cursor:pointer;border-color:var(--accent);"><span class="badge badge-blue mb-1">Instant Answers</span><h3 style="margin:0.25rem 0;">Ask Spec Pro AI</h3><p class="muted small" style="margin:0;">Ask any model, MRP, spec, or objection question.</p></div>' +
           '</div>' +
           '</section>';
       }

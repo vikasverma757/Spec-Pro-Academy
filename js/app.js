@@ -583,6 +583,12 @@
       });
     });
 
+    document.querySelectorAll('.js-open-ask-ai').forEach(function (el) {
+      el.addEventListener('click', function () {
+        openAskAIModal();
+      });
+    });
+
     // Demo checklist
     document.querySelectorAll('.js-demo-step-check').forEach(function (cb) {
       cb.addEventListener('change', async function () {
@@ -1974,6 +1980,148 @@
     document.getElementById('btn-close-sidebar').addEventListener('click', closeMobileSidebar);
     document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileSidebar);
 
+    function appendAskAIWelcome() {
+      const box = document.getElementById('ask-ai-messages');
+      if (!box) return;
+      box.innerHTML = '';
+      const msg = document.createElement('div');
+      msg.className = 'ask-ai-msg bot';
+      msg.innerHTML =
+        '<div class="ask-ai-msg-title">Hello! I am Spec Pro AI</div>' +
+        '<p class="ask-ai-msg-body">Ask me anything about our ' + T.getActiveModels(state.db).length +
+        ' models, MRPs, Clear/Rx lenses, battery, IPX5, 5% Temple Support, warranty, demo steps, or customer objections. Every answer comes strictly from the information stored in this portal.</p>';
+      box.appendChild(msg);
+    }
+
+    function openAskAIModal() {
+      const root = document.getElementById('ask-ai-root');
+      const box = document.getElementById('ask-ai-messages');
+      if (!root) return;
+      if (box && box.children.length === 0) appendAskAIWelcome();
+      root.hidden = false;
+      const inp = document.getElementById('ask-ai-input');
+      if (inp) inp.focus();
+    }
+
+    function closeAskAIModal() {
+      const root = document.getElementById('ask-ai-root');
+      if (root) root.hidden = true;
+    }
+
+    function handleAskAISubmit(questionText) {
+      const q = String(questionText || '').trim();
+      if (!q || !global.SpecProAI) return;
+      const box = document.getElementById('ask-ai-messages');
+      if (!box) return;
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ask-ai-msg user';
+      userBubble.textContent = q;
+      box.appendChild(userBubble);
+
+      const res = global.SpecProAI.ask(q, state.db);
+      const botBubble = document.createElement('div');
+      botBubble.className = 'ask-ai-msg bot';
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'ask-ai-msg-title';
+      titleEl.textContent = res.title || 'Spec Pro AI';
+      botBubble.appendChild(titleEl);
+
+      if (res.modelCard) {
+        const m = res.modelCard;
+        const mini = document.createElement('div');
+        mini.className = 'ask-ai-model-mini';
+        const imgSrc = UI.getModelPrimaryImage(m);
+        const mrpTxt = m.mrp ? ('₹' + Number(m.mrp).toLocaleString('en-IN')) : (m.priceCategory || '');
+        mini.innerHTML =
+          '<img src="' + imgSrc + '" alt="' + T.escapeHTML(m.name) + '" />' +
+          '<div style="flex:1;">' +
+          '<strong>' + T.escapeHTML(m.name) + '</strong> · <span class="badge badge-blue">' + T.escapeHTML(m.sku) + '</span>' +
+          '<div class="small muted">' + T.escapeHTML(mrpTxt) + ' · ' + T.escapeHTML((m.colours || []).map(function (c) { return c.name; }).join(', ')) + '</div>' +
+          '</div>';
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'btn btn-primary btn-sm';
+        viewBtn.textContent = 'View Model';
+        viewBtn.addEventListener('click', function () {
+          closeAskAIModal();
+          PV.openProductDetailModal(getCtx(), m.id);
+        });
+        mini.appendChild(viewBtn);
+        botBubble.appendChild(mini);
+      }
+
+      const bodyEl = document.createElement('p');
+      bodyEl.className = 'ask-ai-msg-body';
+      bodyEl.textContent = res.answer || '';
+      botBubble.appendChild(bodyEl);
+
+      const actionsEl = document.createElement('div');
+      actionsEl.className = 'ask-ai-msg-actions';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn btn-secondary btn-sm';
+      copyBtn.textContent = 'Copy Answer';
+      copyBtn.addEventListener('click', function () {
+        UI.copyText((res.title ? res.title + '\n\n' : '') + (res.answer || ''), 'Answer copied!');
+      });
+      actionsEl.appendChild(copyBtn);
+
+      (res.links || []).forEach(function (lnk) {
+        const jBtn = document.createElement('button');
+        jBtn.type = 'button';
+        jBtn.className = 'btn btn-ghost btn-sm';
+        jBtn.textContent = lnk.label + ' →';
+        jBtn.addEventListener('click', function () {
+          closeAskAIModal();
+          state.mode = 'public';
+          navigateTo(lnk.route);
+        });
+        actionsEl.appendChild(jBtn);
+      });
+
+      botBubble.appendChild(actionsEl);
+      box.appendChild(botBubble);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    const askAiBtn = document.getElementById('btn-ask-ai');
+    if (askAiBtn) askAiBtn.addEventListener('click', openAskAIModal);
+
+    const askAiClose = document.getElementById('ask-ai-close-btn');
+    if (askAiClose) askAiClose.addEventListener('click', closeAskAIModal);
+
+    const askAiRoot = document.getElementById('ask-ai-root');
+    if (askAiRoot) {
+      askAiRoot.addEventListener('click', function (e) {
+        if (e.target === askAiRoot) closeAskAIModal();
+      });
+    }
+
+    const askAiClear = document.getElementById('ask-ai-clear-btn');
+    if (askAiClear) askAiClear.addEventListener('click', appendAskAIWelcome);
+
+    const askAiForm = document.getElementById('ask-ai-form');
+    if (askAiForm) {
+      askAiForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const inp = document.getElementById('ask-ai-input');
+        const val = inp ? inp.value : '';
+        if (!val.trim()) return;
+        inp.value = '';
+        handleAskAISubmit(val);
+      });
+    }
+
+    document.querySelectorAll('#ask-ai-chips .ask-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const q = chip.getAttribute('data-q');
+        handleAskAISubmit(q);
+      });
+    });
+
     // Modal close
     document.getElementById('modal-close-btn').addEventListener('click', UI.closeModal);
     document.getElementById('modal-root').addEventListener('click', function (e) {
@@ -1987,6 +2135,7 @@
       }
       if (e.key === 'Escape') {
         UI.closeModal();
+        closeAskAIModal();
       }
     });
 

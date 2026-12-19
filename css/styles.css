@@ -1222,6 +1222,171 @@ textarea.form-control { min-height: 82px; resize: vertical; }
   .toast-container { bottom: 4.5rem; right: 0.75rem; left: 0.75rem; max-width: none; }
 }
 
+/* Ask Spec Pro AI Assistant */
+.ask-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #ffffff;
+  padding: 0.44rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.ask-ai-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.ask-ai-dialog {
+  max-width: 720px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ask-ai-header {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border-color);
+  margin: 0;
+}
+
+.ask-ai-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0070f3, #0ea5e9);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ask-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.75rem 1.2rem;
+  background: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ask-chip {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 0.32rem 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.ask-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ask-ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 260px;
+}
+
+.ask-ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 92%;
+}
+.ask-ai-msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.65rem 0.95rem;
+  border-radius: 14px 14px 4px 14px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.ask-ai-msg.bot {
+  align-self: flex-start;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.85rem 1rem;
+  border-radius: 14px 14px 14px 4px;
+  width: 100%;
+}
+
+.ask-ai-msg-title {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--accent);
+}
+
+.ask-ai-msg-body {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  font-size: 0.9rem;
+}
+
+.ask-ai-model-mini {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+}
+.ask-ai-model-mini img {
+  width: 68px;
+  height: 52px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.ask-ai-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.ask-ai-form {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.85rem 1.2rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+}
+.ask-ai-form .form-control {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .ask-ai-btn span { display: none; }
+  .ask-ai-btn { padding: 0.44rem 0.6rem; }
+}
+
 /* Print Styles */
 @media print {
   .no-print, .topbar, .sidebar, .mobile-bottom-bar, .mobile-search-strip, .filter-bar {
