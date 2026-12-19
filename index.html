@@ -70,6 +70,13 @@
       </div>
 
       <div class="topbar-right">
+        <button id="btn-ask-ai" class="ask-ai-btn" type="button" title="Ask Spec Pro AI anything from the loaded knowledge base">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/>
+            <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/>
+          </svg>
+          <span>Ask Spec Pro AI</span>
+        </button>
         <button id="btn-nav-catalogue" class="top-pill-btn desktop-only" type="button" data-route="catalogue">
           <span id="topbar-catalogue-label">Catalogue</span>
           <span class="pill-count" id="topbar-model-count">29</span>
@@ -191,6 +198,50 @@
     </div>
   </div>
 
+  <!-- Ask Spec Pro AI Modal -->
+  <div id="ask-ai-root" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="ask-ai-title">
+    <div class="modal-dialog ask-ai-dialog">
+      <div class="modal-header ask-ai-header">
+        <div class="flex items-center gap-1">
+          <span class="ask-ai-avatar" aria-hidden="true">AI</span>
+          <div>
+            <h2 id="ask-ai-title" class="modal-title" style="margin:0;">Ask Spec Pro AI</h2>
+            <div class="small muted">Answers strictly from verified Spec Pro portal data</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="ask-ai-clear-btn" class="btn btn-secondary btn-sm" type="button">Clear</button>
+          <button id="ask-ai-close-btn" class="icon-btn" type="button" aria-label="Close Ask Spec Pro AI">&times;</button>
+        </div>
+      </div>
+
+      <div id="ask-ai-chips" class="ask-ai-chips">
+        <button type="button" class="ask-chip" data-q="Which models are ₹3,999?">Models at ₹3,999</button>
+        <button type="button" class="ask-chip" data-q="Which are the 8 starter models?">Starter Models</button>
+        <button type="button" class="ask-chip" data-q="How does the 5% temple support system work?">5% Temple Support</button>
+        <button type="button" class="ask-chip" data-q="Customer says price is too high">Price Objection</button>
+        <button type="button" class="ask-chip" data-q="Does it have a camera vs Ray-Ban Meta?">No Camera / Meta</button>
+        <button type="button" class="ask-chip" data-q="Prescription lens and Clear lens support?">Rx &amp; Clear Lens</button>
+        <button type="button" class="ask-chip" data-q="Battery backup, charging time and IPX5?">Battery &amp; IPX5</button>
+        <button type="button" class="ask-chip" data-q="20-second pitch and demo steps">Pitch &amp; Demo</button>
+      </div>
+
+      <div id="ask-ai-messages" class="ask-ai-messages"></div>
+
+      <form id="ask-ai-form" class="ask-ai-form">
+        <input
+          id="ask-ai-input"
+          type="text"
+          class="form-control"
+          placeholder="Ask anything (e.g., Ace MRP, battery, warranty, customer says too expensive)..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Ask AI</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
 
@@ -201,6 +252,7 @@
   <script defer src="js/components.js"></script>
   <script defer src="js/public-views.js"></script>
   <script defer src="js/admin-views.js"></script>
+  <script defer src="js/ask-ai.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>
