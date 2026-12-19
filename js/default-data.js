@@ -1,18 +1,18 @@
 /**
  * SPEC PRO – Central Default Database (Saved from Admin Portal)
- * Version: 10 | Saved: 2026-12-19T05:50:16.007Z
+ * Version: 15 | Saved: 2026-12-19T06:50:07.709Z
  */
 (function (global) {
   'use strict';
 
   const DEFAULT_DB = {
-  "version": 10,
-  "lastUpdated": "2026-12-19T05:50:16.007Z",
+  "version": 15,
+  "lastUpdated": "2026-12-19T06:50:07.709Z",
   "brand": {
     "name": "SPEC PRO",
     "category": "Bluetooth Smart Audio Glasses",
-    "positioning": "Convenience glasses that make everyday tasks easier.",
-    "tagline": "",
+    "positioning": "",
+    "tagline": "PAN India Retail Presence",
     "coreMessage": "Spec Pro offers smart audio glasses that make everyday tasks more convenient through hands-free calling, music, volume controls and voice assistant functionality.",
     "marketPresence": "PAN India",
     "supportContact": "+91 8168787860",
@@ -21,10 +21,10 @@
     "credibilityNote": ""
   },
   "homepage": {
-    "heading": "WELCOME TO SPEC PRO",
-    "subtitle": "Know the Product. Demonstrate the Experience. Close the Sale.",
-    "supportingText": "Everything you need to know to understand, demonstrate, explain and confidently sell Spec Pro Smart Audio Glasses.",
-    "tagline": "",
+    "heading": "Know SPEC PRO. Demonstrate It and Close the Sale.",
+    "subtitle": "Convenience glasses that make everyday tasks easier.",
+    "supportingText": "",
+    "tagline": "PAN India Retail Presence",
     "sections": [
       {
         "id": "hero",
